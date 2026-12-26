@@ -10,6 +10,10 @@ img,svg{pointer-events:none}
 .scroll-length{height:calc(100dvh + 480svh);pointer-events:none}
 #stage,#paint,#grain,.scene{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}
 #stage{isolation:isolate;user-select:none;background:#07389b url("sea.webp") center/cover}
+#stage:not(.painted){background-image:url("plate-dawn.webp")}
+#paint{opacity:0;transition:opacity .42s ease}
+.painted #paint{opacity:1}
+@media (max-aspect-ratio:1/1){#stage:not(.painted){background-image:url("sea.webp")}}
 #grain{background-size:160px;mix-blend-mode:soft-light;opacity:.17;pointer-events:none;z-index:1}
 header,footer{position:absolute;z-index:4;display:flex;align-items:center;justify-content:space-between;left:var(--side);right:var(--side);pointer-events:none;transition:color .3s}
 header{top:max(env(safe-area-inset-top),var(--edge))}
@@ -55,7 +59,7 @@ h1 span{display:block}
 em{font-weight:400;letter-spacing:-.065em}
 p{font-size:clamp(15px,1.22vw,23px);line-height:1.47;max-width:23em;margin-top:clamp(22px,4.1vh,55px);font-weight:400;letter-spacing:-.012em;text-wrap:pretty}
 .dawn .copy{top:46%}
-.dawn p,.dusk p{ text-shadow:0 1px 14px #00163866}
+.dawn p,.dusk p{ text-shadow:0 1px 5px #00163866,0 1px 16px #00163880}
 .morning{color:var(--ink);--gold:#a35c12}
 .morning .copy,.lower{left:50%;transform:translateX(-50%);text-align:center;width:90%}
 .morning .copy{top:15%}
@@ -74,6 +78,7 @@ button.action:hover svg{transform:rotate(-35deg)}
 .dusk .copy{top:45%}
 .dusk p,.night p{max-width:min(32vw,22em)}
 .night .copy{top:44%}
+.night .picker,.night p{ text-shadow:0 1px 7px #00133c}
 .picker{margin-top:4vh;gap:6px;width:max-content}
 #name{font-style:italic;font-family:var(--serif);font-size:clamp(22px,1.8vw,38px);min-width:5.15em;text-align:center}
 .round{border:1px solid color-mix(in srgb,currentColor 68%,transparent);border-radius:50%;width:clamp(44px,3.6vw,66px);aspect-ratio:1;display:grid;place-items:center;transition:background .35s,color .35s,border-color .35s}
@@ -132,7 +137,6 @@ body.calm *,body.calm *:before,body.calm *:after{transition:none!important;anima
   .lower p{max-width:min(82vw,26em)}
   .noon .copy,.night .copy{left:7%;width:86%;top:14%}
   .noon br,.night br{display:none}
-  .noon br:after,.night br:after{content:" "}
   .noon h2,.night h2{font-size:min(12vw,9svh)}
   .noon p,.night p{max-width:24em;margin-top:1.5svh}
   .guide,.picker{margin-top:2svh}

@@ -195,7 +195,7 @@ const art = (() => {
     spot('sun',cx+dx,cy+dy,r*2.5);
     if(!vertical){
       const wash=c.createRadialGradient(.16*w,.595*h,0,.16*w,.595*h,.29*w);
-      wash.addColorStop(0,'#00308088');wash.addColorStop(.63,'#07318630');wash.addColorStop(1,'#00228300');
+      wash.addColorStop(0,'#00226db0');wash.addColorStop(.63,'#07318630');wash.addColorStop(1,'#00228300');
       fill(wash);
     }
     shade(.76*h,h,['#01133700','#010d33a8']);
@@ -282,11 +282,11 @@ const art = (() => {
   }
   function noon(f){
     const x=w*(vertical?.5:.315),y=h*(vertical?.646:.5);
-    const r=min(w*.247,h*.354)*(vertical?1.38:1);
+    const r=vertical?min(w*.36,h*.20):min(w*.247,h*.354);
     fill(gradient(x,y,max(w*.92,h),['#3caae1','#0062c9','#022077']));
     const cloud=img.cloud;
     pic(cloud,-w*.25-w*f,h*.72+sin(t*.3)*6,w*.64);
-    pic(cloud,w*.78+w*f,-h*.04+cos(t*.3)*8,w*.39);
+    pic(cloud,w*.78+w*f,-h*.04+cos(t*.3)*8,min(w*.39,h*.57));
     if(!vertical)pic(cloud,w*.72+w*f,h*.79+sin(t*.2)*7,w*.43);
     particles(132);
     orbit(x,y,r*1.45,.9+t*.07,'#fff2ce',.6);

@@ -18,9 +18,16 @@
   $('motion').onclick=()=>{state.reduced=!state.reduced;motion()};
   motion();
   function resize(){
-    height=(document.documentElement.scrollHeight-innerHeight)/4;
-    desired=clamp(scrollY/height);
+    const before=height;
+    height=Math.max(1,(document.documentElement.scrollHeight-innerHeight)/4);
+    if(ready && before && before!==height){
+      // Preserve the position in the story, even if the browser clamps scrollY.
+      scrollTo(0,desired*height);
+    } else if(!ready) {
+      desired=clamp(scrollY/height);
+    }
     art.resize();
+    if(ready)art.draw(state);
     invalidate();
   }
   const two=n=>String(n).padStart(2,'0');
@@ -82,6 +89,7 @@
     if(!state.reduced)state.t+=dt;
     captions(state.p);
     art.draw(state);
+    if(!stage.classList.contains('painted'))stage.classList.add('painted');
     if(!state.reduced||trip)invalidate();
   }
   function go(index){
@@ -111,12 +119,17 @@
   window.addEventListener('touchstart',interrupt,{passive:true});
   window.addEventListener('scroll',()=>{
     if(trip||menu.open||!height)return;
+    const previous=desired;
     desired=clamp(scrollY/height);
     clearTimeout(scrollEnd);
     // Complete a partial wipe after wheel or touch input comes to rest.
-    const nearest=Math.round(desired);
-    if(!state.reduced&&Math.abs(nearest-desired)>.003){
-      scrollEnd=setTimeout(()=>go(nearest),570);
+    const fraction=desired%1;
+    let stop=Math.round(desired);
+    if(fraction>.14 && fraction<.86){
+      stop=desired>previous?Math.ceil(desired):Math.floor(desired);
+    }
+    if(!state.reduced&&Math.abs(stop-desired)>.003){
+      scrollEnd=setTimeout(()=>go(stop),680);
     }
     invalidate();
   },{passive:true});
@@ -139,16 +152,19 @@
       aimX=e.clientX/innerWidth*2-1;aimY=e.clientY/innerHeight*2-1;
     }
     if(drag&&e.pointerId===drag.id){
+      if(Math.abs(e.clientX-drag.x)>4)moved=true;
       aimSpin=drag.from+(e.clientX-drag.x)*.014;
       invalidate();
     }
   });
+  let moved=false;
   sphere.onpointerdown=e=>{
+    moved=false;
     sphere.setPointerCapture(e.pointerId);
     drag={id:e.pointerId,from:aimSpin,x:e.clientX};
   };
   sphere.onlostpointercapture=()=>drag=null;
-  sphere.onclick=()=>{aimSpin+=.5;invalidate()};
+  sphere.onclick=e=>{if(!moved||!e.detail){aimSpin+=.5;invalidate()}};
   $('coin').onclick=$('flip').onclick=()=>{
     side=1-side;
     $('coin').setAttribute('aria-pressed',!!side);
@@ -191,7 +207,7 @@
   window.addEventListener('pageshow',resize);
   resize();
   art.ready.then(()=>{
-    ready=true;resize();state.p=desired;
+    resize();state.p=desired;ready=true;invalidate();
     if(!state.reduced&&state.p<.01){
       document.querySelector('.dawn .copy').animate([{opacity:0,translate:'0 28px'},{opacity:1,translate:'0 0'}],
         {duration:960,easing:'cubic-bezier(.18,.75,.2,1)'});
