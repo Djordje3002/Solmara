@@ -1,10 +1,14 @@
-# Solmara · Chasing the Sun
+<h1 align="center">Solmara · Chasing the Sun</h1>
 
-[**Open the live voyage ↗**](https://djordje3002.github.io/Solmara/)
+<p align="center">Follow a gold sun through five paintings, from a navigator’s fingertips at dawn to the night sky over the Aegean.</p>
 
-An interactive picture book about one day on the Aegean. A navigator reaches for a small gold sun. As you scroll, it travels from her fingertips to the hands of the gods and into the heart of a rotating celestial sphere. The last leg follows a ship into the night.
+<p align="center"><a href="https://djordje3002.github.io/Solmara/"><strong>Start the voyage ↗</strong></a> &nbsp; · &nbsp; Canvas 2D · Scroll animation · Web Audio</p>
 
-![The dawn painting with a navigator reaching up toward a gold sun above the Aegean](plate-dawn.webp)
+[![The dawn painting with a navigator reaching up toward a gold sun above the Aegean](plate-dawn.webp)](https://djordje3002.github.io/Solmara/)
+
+## Find the thread between paintings
+
+At noon, drag the brass rings and watch them pass in front of and behind the sun. Then scroll slowly backward into morning. The same grain pattern retraces the transition, so the edge of the painting follows your hand.
 
 ## Explore the five paintings
 
@@ -54,3 +58,5 @@ Open [localhost:8080](http://localhost:8080). You can also open `index.html` dir
 ## Publish
 
 GitHub Pages serves the repository root on `main`. Changes to the site can be published with a commit to that branch. All asset paths are relative so the project also works under a different site path.
+
+[Start the voyage ↗](https://djordje3002.github.io/Solmara/) · [More interactive projects](https://github.com/Djordje3002#03--creative-development--3d)
